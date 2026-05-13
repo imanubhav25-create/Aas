@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #ffe6ea;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            z-index: 10;
+        }
+
+        p {
+            color: #e17055;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            z-index: 10;
+            max-width: 80%;
+        }
+
+        .button-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            height: 60px; /* Gives the dodging button a frame of reference initially */
+        }
+
+        button {
+            font-size: 1.5rem;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff7675;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #d63031;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #b2bec3;
+            color: white;
+            position: relative; 
+        }
+
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            color: #ff7675;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-5vh) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* Success Page Styles */
+        #successMessage {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #successMessage img {
+            width: 350px;
+            max-width: 90vw;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin-top: 20px;
+            border: 5px solid white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="proposalContainer">
+        <h1>Will you marry me? 💍</h1>
+        <p>You make every day brighter. I can't imagine the rest of my life without you in it.</p>
+        
+        <div class="button-container">
+            <button id="yesBtn" onclick="acceptProposal()">Yes!</button>
+            <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+        </div>
+    </div>
+
+    <div id="successMessage">
+        <h1>She said YES! ❤️</h1>
+        <p>I love you forever!</p>
+        <!-- Replace the src link below with your direct image link -->
+        <img src="https://via.placeholder.com/350x250.png?text=Add+Your+Photo+Here" alt="Our Favorite Photo">
+    </div>
+
+    <script>
+        // Generate falling hearts in the background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; // Falls between 3 and 6 seconds
+            
+            // Randomize starting size slightly
+            const size = Math.random() * 15 + 15;
+            heart.style.fontSize = size + 'px';
+
+            document.body.appendChild(heart);
+
+            // Remove heart after it falls off screen to keep the browser running smoothly
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        
+        // Create a new heart every 400 milliseconds
+        let heartInterval = setInterval(createHeart, 400);
+
+        // Make the "No" button dodge the cursor
+        function dodge() {
+            const btn = document.getElementById('noBtn');
+            
+            // Switch to fixed positioning so it moves relative to the whole screen
+            btn.style.position = 'fixed';
+            
+            // Calculate random coordinates keeping the button inside the window bounds
+            const maxX = window.innerWidth - btn.clientWidth - 20;
+            const maxY = window.innerHeight - btn.clientHeight - 20;
+            
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // Handle the "Yes" button click
+        function acceptProposal() {
+            // Hide the question container
+            document.getElementById('proposalContainer').style.display = 'none';
+            
+            // Show the success message and photo
+            document.getElementById('successMessage').style.display = 'flex';
+            
+            // Make the hearts fall much faster as a celebration
+            clearInterval(heartInterval);
+            setInterval(createHeart, 100);
+        }
+    </script>
+</body>
+</html>
